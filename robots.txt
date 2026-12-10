@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jc-solucoes-digitais.github.io/sitemap.xml
