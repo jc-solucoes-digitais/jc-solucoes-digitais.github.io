@@ -67,6 +67,13 @@
     main{padding:72px 0 95px}.hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:center;gap:65px}.eyebrow{color:var(--brown);font-size:.75rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase}h1{font-size:clamp(3rem,8vw,5.5rem);line-height:1.04;margin:.2em 0;color:#493426}h2{font-size:clamp(1.55rem,3vw,2rem);line-height:1.25;margin:0 0 18px}.lead{font-size:clamp(1.1rem,2vw,1.32rem);max-width:600px}.hero p,.story p{color:var(--muted)}.portrait{margin:0;min-height:360px;display:flex;align-items:center;justify-content:center}.portrait img{display:block;width:245px;max-width:80%;height:auto}
     .story{margin-top:65px;padding:38px 42px;background:#fffaf5;border:1px solid var(--line);border-radius:20px}.story p{max-width:760px;margin:0 0 18px}.story p:last-child{margin-bottom:0}.signature{margin-top:35px;color:var(--brown);font-size:.9rem}footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
     @media(max-width:700px){main{padding:42px 0 65px}.hero{grid-template-columns:1fr;gap:30px}.portrait{min-height:290px;max-width:360px}.portrait img{width:205px}.story{margin-top:42px;padding:26px 22px}nav{min-height:64px}.brand{font-size:.8rem}}
+    .portrait{flex-direction:column;gap:12px}
+    .portrait img{transform-origin:50% 92%;animation:adalip-breathe 6s ease-in-out infinite}
+    @keyframes adalip-breathe{0%,100%{transform:translateY(0) rotate(-.35deg) scale(1)}50%{transform:translateY(-3px) rotate(.35deg) scale(1.009)}}
+    .portrait.motion-paused img{animation-play-state:paused}
+    .motion-toggle{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:.75rem;padding:5px 12px;cursor:pointer}
+    .motion-toggle:hover{background:#ffffff60}.motion-toggle:focus-visible{outline:2px solid var(--brown);outline-offset:3px}
+    @media(prefers-reduced-motion:reduce){.portrait img{animation:none}.motion-toggle{display:none}}
   </style>
 </head>
 <body>
@@ -80,7 +87,7 @@
         <p>Adalip é a agente de inteligência artificial exclusiva da JC Soluções Digitais, criada e desenvolvida por Jessica Costa.</p>
         <p>Representada por uma raposa, Adalip acompanha os conteúdos e as mensagens da marca. Sua identidade expressa o cuidado de observar, compreender e encontrar soluções úteis.</p>
       </div>
-      <figure class="portrait"><img src="https://jc-solucoes-digitais.github.io/adalip-raposa-oculos-rose.webp" alt="Adalip, raposa de pelagem cobre acastanhada, olhos âmbar e óculos rosé, da JC Soluções Digitais" width="1205" height="1306" fetchpriority="high" decoding="async"></figure>
+      <figure class="portrait"><img src="https://jc-solucoes-digitais.github.io/adalip-raposa-oculos-rose.webp" alt="Adalip, raposa de pelagem cobre acastanhada, olhos âmbar e óculos rosé, da JC Soluções Digitais" width="1205" height="1306" fetchpriority="high" decoding="async"><button class="motion-toggle" type="button" aria-pressed="false">Pausar movimento</button></figure>
     </div>
     <section class="story" aria-labelledby="identidade">
       <h2 id="identidade">Uma identidade com traços próprios</h2>
@@ -95,5 +102,13 @@
     <p class="signature">Adalip · JC Soluções Digitais · Criação e desenvolvimento: Jessica Costa</p>
   </main>
   <footer><div class="wrap">JC Soluções Digitais · Tecnologia, dados e soluções para ideias reais.</div></footer>
+  <script>
+    const motionToggle = document.querySelector('.motion-toggle');
+    motionToggle.addEventListener('click', () => {
+      const paused = motionToggle.closest('.portrait').classList.toggle('motion-paused');
+      motionToggle.setAttribute('aria-pressed', String(paused));
+      motionToggle.textContent = paused ? 'Retomar movimento' : 'Pausar movimento';
+    });
+  </script>
 </body>
 </html>
